@@ -95,7 +95,7 @@ git clone https://github.com/svergun/vagrant.git
 * wget
 * zip
 
-### Run Single Node Linux VE
+### Run a Single Node Linux VE
 
 ![Single Node Linux VE](schemas/ve-linux_sn.png)
 
@@ -141,7 +141,7 @@ Connect to the virtual machine
 
 See [Vagrant base commands](Vagrant-Base-Commands.md) and [virtual environment extended capabilities](https://github.com/svergun/vagrant/wiki/VE-Extended-Capabilities) to work with your VE.
 
-### Run Multi Node Linux VE
+### Run a Multi Node Linux VE
 
 ![Multi Node Linux VE](schemas/ve-linux_mn.png)
 
@@ -191,6 +191,103 @@ Connect to the virtual machine
 
 % vagrant ssh node3
 [vagrant@node3 ~]$
+```
+
+Ensure nodes are connected each to other
+
+```bash
+% vagrant ssh node1
+
+[vagrant@node1 ~]$ ping -c 3 node3
+PING node3.example.com (192.0.2.103) 56(84) bytes of data.
+64 bytes from node3.example.com (192.0.2.103): icmp_seq=1 ttl=64 time=0.720 ms
+64 bytes from node3.example.com (192.0.2.103): icmp_seq=2 ttl=64 time=0.989 ms
+64 bytes from node3.example.com (192.0.2.103): icmp_seq=3 ttl=64 time=1.37 ms
+
+--- node3.example.com ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 1998ms
+rtt min/avg/max/mdev = 0.720/1.025/1.366/0.264 ms
+[vagrant@node1 ~]$ ping -c 3 node2
+PING node2.example.com (192.0.2.102) 56(84) bytes of data.
+64 bytes from node2.example.com (192.0.2.102): icmp_seq=1 ttl=64 time=0.748 ms
+64 bytes from node2.example.com (192.0.2.102): icmp_seq=2 ttl=64 time=1.01 ms
+64 bytes from node2.example.com (192.0.2.102): icmp_seq=3 ttl=64 time=1.14 ms
+
+--- node2.example.com ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 1998ms
+rtt min/avg/max/mdev = 0.748/0.966/1.142/0.163 ms
+```
+
+See [Vagrant base commands](Vagrant-Base-Commands.md) and [virtual environment extended capabilities](https://github.com/svergun/vagrant/wiki/VE-Extended-Capabilities) to work with your VE.
+
+### Run an Ansible VE
+
+![Ansible VE](schemas/ve-ansible.png)
+
+**Default Configuration**
+
+* Number of controle nodes: `1`
+* Control node hostname: `control`
+* Control node FQDN: `control.example.com`
+* Control node IPv4: `192.0.2.100`
+* Control node vCPU: `1`
+* Control node vRAM: `2048`
+* Number of managed nodes: `2`
+* Managed node hostname: `node[1..2]`
+* Managed node FQDN: `node[1..2].example.com`
+* Managed node IPv4: `192.0.2.10[1..2]`
+* Managed node vCPU: `1`
+* Managed node vRAM: `1024`
+* Default user: `vagrant`
+* Default Auth Method: `SSH private key`
+* Base Image: `CentOS 9s`
+
+Go to the work directory
+
+```bash
+cd $HOME/myve/vagrant/ansible-workshop
+```
+
+Run a virtual machine
+
+```bash
+vagrant up
+```
+
+Ensure the virtual machine is running
+
+```bash
+% vagrant status
+Current machine states:
+
+control                   running (virtualbox)
+node1                     running (virtualbox)
+node2                     running (virtualbox)
+```
+
+Connect to the control node and check the connectivity with managed nodes
+
+```bash
+% vagrant ssh control
+
+[vagrant@control ~]$ ping -c 3 node1
+PING node1.example.com (192.0.2.101) 56(84) bytes of data.
+64 bytes from node1.example.com (192.0.2.101): icmp_seq=1 ttl=64 time=0.720 ms
+64 bytes from node1.example.com (192.0.2.101): icmp_seq=2 ttl=64 time=0.989 ms
+64 bytes from node1.example.com (192.0.2.101): icmp_seq=3 ttl=64 time=1.37 ms
+
+--- node1.example.com ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 1998ms
+rtt min/avg/max/mdev = 0.720/1.025/1.366/0.264 ms
+[vagrant@control ~]$ ping -c 3 node2
+PING node2.example.com (192.0.2.102) 56(84) bytes of data.
+64 bytes from node2.example.com (192.0.2.102): icmp_seq=1 ttl=64 time=0.748 ms
+64 bytes from node2.example.com (192.0.2.102): icmp_seq=2 ttl=64 time=1.01 ms
+64 bytes from node2.example.com (192.0.2.102): icmp_seq=3 ttl=64 time=1.14 ms
+
+--- node2.example.com ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 1998ms
+rtt min/avg/max/mdev = 0.748/0.966/1.142/0.163 ms
 ```
 
 See [Vagrant base commands](Vagrant-Base-Commands.md) and [virtual environment extended capabilities](https://github.com/svergun/vagrant/wiki/VE-Extended-Capabilities) to work with your VE.
