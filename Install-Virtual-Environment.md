@@ -261,35 +261,34 @@ Ensure the virtual machine is running
 % vagrant status
 Current machine states:
 
-control                   running (virtualbox)
 node1                     running (virtualbox)
 node2                     running (virtualbox)
+control                   running (virtualbox)
 ```
 
 Connect to the control node and check the connectivity with managed nodes
 
 ```bash
 % vagrant ssh control
-
 [vagrant@control ~]$ ping -c 3 node1
 PING node1.example.com (192.0.2.101) 56(84) bytes of data.
-64 bytes from node1.example.com (192.0.2.101): icmp_seq=1 ttl=64 time=0.720 ms
-64 bytes from node1.example.com (192.0.2.101): icmp_seq=2 ttl=64 time=0.989 ms
-64 bytes from node1.example.com (192.0.2.101): icmp_seq=3 ttl=64 time=1.37 ms
+64 bytes from node1.example.com (192.0.2.101): icmp_seq=1 ttl=64 time=0.532 ms
+64 bytes from node1.example.com (192.0.2.101): icmp_seq=2 ttl=64 time=1.02 ms
+64 bytes from node1.example.com (192.0.2.101): icmp_seq=3 ttl=64 time=1.22 ms
 
 --- node1.example.com ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 1998ms
-rtt min/avg/max/mdev = 0.720/1.025/1.366/0.264 ms
+3 packets transmitted, 3 received, 0% packet loss, time 1999ms
+rtt min/avg/max/mdev = 0.532/0.924/1.222/0.289 ms
 
 [vagrant@control ~]$ ping -c 3 node2
 PING node2.example.com (192.0.2.102) 56(84) bytes of data.
-64 bytes from node2.example.com (192.0.2.102): icmp_seq=1 ttl=64 time=0.748 ms
-64 bytes from node2.example.com (192.0.2.102): icmp_seq=2 ttl=64 time=1.01 ms
-64 bytes from node2.example.com (192.0.2.102): icmp_seq=3 ttl=64 time=1.14 ms
+64 bytes from node2.example.com (192.0.2.102): icmp_seq=1 ttl=64 time=1.22 ms
+64 bytes from node2.example.com (192.0.2.102): icmp_seq=2 ttl=64 time=1.03 ms
+64 bytes from node2.example.com (192.0.2.102): icmp_seq=3 ttl=64 time=1.27 ms
 
 --- node2.example.com ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 1998ms
-rtt min/avg/max/mdev = 0.748/0.966/1.142/0.163 ms
+3 packets transmitted, 3 received, 0% packet loss, time 1999ms
+rtt min/avg/max/mdev = 1.028/1.170/1.266/0.102 ms
 ```
 
 See [Vagrant base commands](Vagrant-Base-Commands.md) and [virtual environment extended capabilities](https://github.com/svergun/vagrant/wiki/VE-Extended-Capabilities) to work with your VE.
