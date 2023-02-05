@@ -122,3 +122,21 @@ Run a virtual machine
 ```bash
 vagrant up
 ```
+
+Ensure the virtual machine is running
+
+```bash
+% vagrant status
+Current machine states:
+
+node1                     running (virtualbox)
+```
+
+Connect to the virtual machine
+
+```bash
+% vagrant ssh
+[vagrant@node1 ~]$
+```
+
+See [Vagrant base commands](Vagrant-Base-Commands.md) to work with your VE.
