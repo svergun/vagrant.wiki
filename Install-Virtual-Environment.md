@@ -139,4 +139,58 @@ Connect to the virtual machine
 [vagrant@node1 ~]$
 ```
 
-See [Vagrant base commands](Vagrant-Base-Commands.md) to work with your VE.
+See [Vagrant base commands](Vagrant-Base-Commands.md) and [virtual environment extended capabilities](https://github.com/svergun/vagrant/wiki/VE-Extended-Capabilities) to work with your VE.
+
+### Run Multi Node Linux VE
+
+![Multi Node Linux VE](schemas/ve-linux_mn.png)
+
+**Default Configuration**
+
+* Default Node Count: `3`
+* Default Distributive: `Linux CentOS 9s`
+* Node Name: `node[1..3]`
+* Node FQDN: `node[1..3].example.com`
+* Node IPv4: `192.0.2.10[1..3]`
+* Default user: `vagrant`
+* Default Auth Method: `SSH private key`
+* vCPU: `1`
+* vRAM: `1024`
+
+Go to the work directory
+
+```bash
+cd $HOME/myve/vagrant/centos-multi-node
+```
+
+Run a virtual machine
+
+```bash
+vagrant up
+```
+
+Ensure the virtual machine is running
+
+```bash
+% vagrant status
+Current machine states:
+
+node1                     running (virtualbox)
+node2                     running (virtualbox)
+node3                     running (virtualbox)
+```
+
+Connect to the virtual machine
+
+```bash
+% vagrant ssh node1
+[vagrant@node1 ~]$
+
+% vagrant ssh node2
+[vagrant@node2 ~]$
+
+% vagrant ssh node3
+[vagrant@node3 ~]$
+```
+
+See [Vagrant base commands](Vagrant-Base-Commands.md) and [virtual environment extended capabilities](https://github.com/svergun/vagrant/wiki/VE-Extended-Capabilities) to work with your VE.

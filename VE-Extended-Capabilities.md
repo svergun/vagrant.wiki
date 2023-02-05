@@ -29,7 +29,7 @@ To reset `VAGRANT_NODE_DISTR` to the default value use `unset` command
 unset VAGRANT_NODE_DISTR
 ```
 
-# Change Number of VMs
+# Change a Number of VMs
 
 To change the number of provisioned virtual machines use `VAGRANT_NODE_COUNT` environment variable
 
