@@ -207,6 +207,7 @@ PING node3.example.com (192.0.2.103) 56(84) bytes of data.
 --- node3.example.com ping statistics ---
 3 packets transmitted, 3 received, 0% packet loss, time 1998ms
 rtt min/avg/max/mdev = 0.720/1.025/1.366/0.264 ms
+
 [vagrant@node1 ~]$ ping -c 3 node2
 PING node2.example.com (192.0.2.102) 56(84) bytes of data.
 64 bytes from node2.example.com (192.0.2.102): icmp_seq=1 ttl=64 time=0.748 ms
@@ -279,6 +280,7 @@ PING node1.example.com (192.0.2.101) 56(84) bytes of data.
 --- node1.example.com ping statistics ---
 3 packets transmitted, 3 received, 0% packet loss, time 1998ms
 rtt min/avg/max/mdev = 0.720/1.025/1.366/0.264 ms
+
 [vagrant@control ~]$ ping -c 3 node2
 PING node2.example.com (192.0.2.102) 56(84) bytes of data.
 64 bytes from node2.example.com (192.0.2.102): icmp_seq=1 ttl=64 time=0.748 ms
