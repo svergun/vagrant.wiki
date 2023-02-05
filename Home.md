@@ -1,1 +1,1 @@
-Welcome to the Vagrant Wiki1!
+Welcome to the Vagrant Wiki!
