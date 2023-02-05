@@ -1,3 +1,1 @@
-# Table of Content
-
-* [Install Virtual Environment](Install-Virtual-Environment.md)
+Welcome to the Vagrant Wiki1!
