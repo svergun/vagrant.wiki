@@ -1,31 +1,22 @@
-# Base Vagrant Commands
-
-* Clone the Git repository
-* Go to a Vagrantfile folder
-
-  ```bash
-  cd vagrant/centos-single-node
-  ```
-
-* Build the virtual machine
+* Run a virtual machine
 
   ```bash
   vagrant up
   ```
 
-* Check virtual machine status
+* Get a virtual machine status
 
   ```bash
   vagrant status
   ```
 
-* Stop virtual machine
+* Stop a virtual machine
 
   ```bash
   vagrant halt
   ```
 
-* Destroy virtual machines
+* Destroy a virtual machines
 
   ```bash
   vagrant destroy
