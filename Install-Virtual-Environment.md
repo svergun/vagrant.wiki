@@ -1,10 +1,10 @@
-# VE General Diagram
+# Virtual Environment (VE) General Diagram
 
 ![VE General Diagram](schemas/ve-general.png)
 
 # x86 Platform
 
-## VirtualBox
+## Install VirtualBox and Vagrant
 
 ### MacOS
 
@@ -57,4 +57,68 @@ Ensure plugin installed
 ```bash
 % vagrant plugin list
 vagrant-vbguest (0.31.0, global)
+```
+
+## Prepare Virtual Environment (VE)
+
+Create a work folder (e.g. `myve`)
+
+```bash
+cd $HOME
+mkdir myve
+```
+
+Go to the work folder and clone the GitHub repository
+
+```bash
+cd myve
+git clone https://github.com/svergun/vagrant.git
+```
+
+### List of Pre-installed Packages
+
+* epel-release
+* git
+* bind-utils
+* iftop
+* lsof
+* mc
+* mtr
+* net-tools
+* nmap-ncat
+* tar
+* tcpdump
+* telnet
+* traceroute
+* tree
+* vim
+* wget
+* zip
+
+### Run Single Node Linux VE
+
+![Single Node Linux VE](schemas/ve-linux_sn.png)
+
+#### Default Configuration
+
+* Default Node Count: `1`
+* Default Distributive: `Linux CentOS 9s`
+* Node Name: `node1`
+* Node FQDN: `node1.example.com`
+* Node IPv4: `192.0.2.101`
+* Default user: `vagrant`
+* Default Auth Method: `SSH private key`
+* vCPU: `1`
+* vRAM: `1024`
+
+Go to the work directory
+
+```bash
+cd $HOME/myve/vagrant/centos-single-node
+```
+
+Run a virtual machine
+
+```bash
+vagrant up
 ```
