@@ -10,7 +10,7 @@
 
 The latest test was on a fresh installation of MacOS Ventura.
 
-#### Install Homebrew
+**Install Homebrew**
 
 `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
 
@@ -25,7 +25,7 @@ Homebrew/homebrew-cask (git revision b6d9487113; last commit 2023-02-04)
 
 Visit [Home Page](https://brew.sh) for more details.
 
-#### Install Required Software
+**Install Required Software**
 
 ```bash
 brew install git virtualbox vagrant
@@ -46,7 +46,7 @@ Vagrant 2.3.4
 
 Visit [Git](https://git-scm.com), [VirtualBox](https://www.virtualbox.org/wiki/Documentation), and [Vagrant](https://developer.hashicorp.com/vagrant/docs) home pages for more details.
 
-#### Install Required Vagrant Plugin
+**Install Required Vagrant Plugin**
 
 ```bash
 vagrant plugin install vagrant-vbguest
@@ -75,7 +75,7 @@ cd myve
 git clone https://github.com/svergun/vagrant.git
 ```
 
-### List of Pre-installed Packages
+**List of Pre-installed Packages**
 
 * epel-release
 * git
@@ -99,7 +99,7 @@ git clone https://github.com/svergun/vagrant.git
 
 ![Single Node Linux VE](schemas/ve-linux_sn.png)
 
-#### Default Configuration
+**Default Configuration**
 
 * Default Node Count: `1`
 * Default Distributive: `Linux CentOS 9s`
