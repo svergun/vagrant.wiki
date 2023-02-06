@@ -1,4 +1,4 @@
-# Virtual Environment (VE) General Diagram
+# Virtual Environment (VE) Diagram
 
 ![VE General Diagram](schemas/ve-general.png)
 
