@@ -168,9 +168,7 @@ Vagrant 2.2.19
 
 Visit [Git](https://git-scm.com), [VirtualBox](https://www.virtualbox.org/wiki/Documentation), and [Vagrant](https://developer.hashicorp.com/vagrant/docs) home pages for more details.
 
-## Install Required Vagrant Plugin
-
----
+# Install Required Vagrant Plugin
 
 ```bash
 vagrant plugin install vagrant-vbguest
@@ -183,9 +181,7 @@ Ensure plugin installed
 vagrant-vbguest (0.31.0, global)
 ```
 
-## Prepare Virtual Environment (VE)
-
----
+# Prepare Virtual Environment (VE)
 
 Create a work folder (e.g. `myve`)
 
@@ -221,7 +217,9 @@ git clone https://github.com/svergun/vagrant.git
 * wget
 * zip
 
-### Run a Single Node Linux VE
+## Run a Single Node Linux VE
+
+---
 
 ![Single Node Linux VE](schemas/ve-linux_sn.png)
 
@@ -267,7 +265,9 @@ Connect to the virtual machine
 
 See [Vagrant base commands](Vagrant-Base-Commands.md) and [virtual environment extended capabilities](https://github.com/svergun/vagrant/wiki/VE-Extended-Capabilities) to work with your VE.
 
-### Run a Multi Node Linux VE
+## Run a Multi Node Linux VE
+
+---
 
 ![Multi Node Linux VE](schemas/ve-linux_mn.png)
 
@@ -347,7 +347,9 @@ rtt min/avg/max/mdev = 0.748/0.966/1.142/0.163 ms
 
 See [Vagrant base commands](Vagrant-Base-Commands.md) and [virtual environment extended capabilities](https://github.com/svergun/vagrant/wiki/VE-Extended-Capabilities) to work with your VE.
 
-### Run an Ansible VE
+## Run an Ansible VE
+
+---
 
 ![Ansible VE](schemas/ve-ansible.png)
 
