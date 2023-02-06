@@ -52,7 +52,7 @@ Visit [Git](https://git-scm.com), [VirtualBox](https://www.virtualbox.org/wiki/D
 
 ---
 
-This installation was tested on Windows 11 Pro (fresh installation on a vmware esxi-8).
+This installation was tested on Windows 11 Pro and Windows 10 Pro (fresh installation on a vmware esxi-8).
 
 ```powershell
 PS C:\> Get-ComputerInfo | select OsName, OsVersion, OsHardwareAbstractionLayer
@@ -62,7 +62,23 @@ OsName                   OsVersion  OsHardwareAbstractionLayer
 Microsoft Windows 11 Pro 10.0.22621 10.0.22621.819
 ```
 
+```powershell
+PS C:\Users\serge> Get-ComputerInfo | select OsName, OsVersion, OsHardwareAbstractionLayer
+OsName                   OsVersion  OsHardwareAbstractionLayer
+------                   ---------  --------------------------
+Microsoft Windows 10 Pro 10.0.19045 10.0.19041.2251
+
+```
+
 **Install Required Software**
+
+We use `winget` for installing the required software on Windows hosts.
+
+**winget** is an open-source Windows package manager designed by Microsoft for Windows 10 and Windows 11. The client installs and manages applications using a CLI, similar to the apt package manager in Linux.
+
+To check whether `winget` is installed on your Windows machine open the Windows Start menu, type `powershell`, and press **Enter**. In the PowerShell, run `winget` to check if the app is installed:
+
+To install `winget` open the Windows Start menu, type store, and press Enter to open the Microsoft Store app. In the search bar, type `winget` and press Enter. In the results, click the **App Installer** application. On the App Installer page, click Get to install the app. Wait for the installation to finish.
 
 Install Git
 
