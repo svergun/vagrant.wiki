@@ -52,7 +52,7 @@ Visit [Git](https://git-scm.com), [VirtualBox](https://www.virtualbox.org/wiki/D
 
 ---
 
-This was tested on Windows 11 Pro (fresh installation on a vmware esxi-8).
+This installation was tested on Windows 11 Pro (fresh installation on a vmware esxi-8).
 
 ```powershell
 PS C:\> Get-ComputerInfo | select OsName, OsVersion, OsHardwareAbstractionLayer
