@@ -131,6 +131,43 @@ bcdedit /set hypervisorlaunchtype off
 
 Visit [Git](https://git-scm.com), [VirtualBox](https://www.virtualbox.org/wiki/Documentation), and [Vagrant](https://developer.hashicorp.com/vagrant/docs) home pages for more details.
 
+### Linux
+
+---
+
+This installation was tested on Ubuntu Desktop 22.10 (fresh installation on a vmware esxi-8).
+
+```shell
+$ cat /etc/os-release | awk '/NAME|VERSION/'
+PRETTY_NAME="Ubuntu 22.10"
+NAME="Ubuntu"
+VERSION_ID="22.10"
+VERSION="22.10 (Kinetic Kudu)"
+VERSION_CODENAME=kinetic
+UBUNTU_CODENAME=kinetic
+```
+
+Install Required Software
+
+```shell
+sudo apt-get install git virtualbox vagrant
+```
+
+Ensure software installed
+
+```bash
+$ git --version
+git version 2.37.2
+
+$ vboxmanage -version
+6.1.38_Ubuntur153438
+
+$ vagrant --version
+Vagrant 2.2.19
+```
+
+Visit [Git](https://git-scm.com), [VirtualBox](https://www.virtualbox.org/wiki/Documentation), and [Vagrant](https://developer.hashicorp.com/vagrant/docs) home pages for more details.
+
 ## Install Required Vagrant Plugin
 
 ---
