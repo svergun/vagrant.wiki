@@ -8,6 +8,8 @@
 
 ### MacOS
 
+---
+
 The latest test was on a fresh installation of MacOS Ventura.
 
 **Install Homebrew**
@@ -46,7 +48,92 @@ Vagrant 2.3.4
 
 Visit [Git](https://git-scm.com), [VirtualBox](https://www.virtualbox.org/wiki/Documentation), and [Vagrant](https://developer.hashicorp.com/vagrant/docs) home pages for more details.
 
-**Install Required Vagrant Plugin**
+### Windows
+
+---
+
+This was tested on Windows 11 Pro (fresh installation on a vmware esxi-8).
+
+```powershell
+PS C:\> Get-ComputerInfo | select OsName, OsVersion, OsHardwareAbstractionLayer
+
+OsName                   OsVersion  OsHardwareAbstractionLayer
+------                   ---------  --------------------------
+Microsoft Windows 11 Pro 10.0.22621 10.0.22621.819
+```
+
+**Install Required Software**
+
+Install Git
+
+```powershell
+PS C:\> winget install --id Git.Git -e --source winget
+```
+
+Install VirtualBox
+
+```powershell
+PS C:\> winget install --id Oracle.VirtualBox -e --source winget
+```
+
+Add Virtualbox folder to system PATH environment variable
+
+```powershell
+PS C:\> $env:Path = $env:Path + ";C:\Program Files\Oracle\VirtualBox"
+```
+
+Install Vagrant
+
+```powershell
+PS C:\> winget install --id Hashicorp.Vagrant -e --source winget
+```
+
+Add Vagrant folder to system PATH environment variable
+
+```powershell
+PS C:\> $env:Path = $env:Path + ";C:\HashiCorp\Vagrant\bin"
+```
+
+Run Git Bash and ensure git, virtualbox, and vagrant were installed
+
+```powershell
+PS C:\> & 'C:\Program Files\Git\bin\sh.exe' --login
+```
+
+```shell
+$ git --version
+git version 2.39.1.windows.1
+
+$ VBoxManage.exe -version
+7.0.6r155176
+
+$ vagrant.exe --version
+Vagrant 2.3.4
+```
+
+<mark>
+If you wish to use VirtualBox on Windows, you must ensure that Hyper-V is not enabled on Windows.
+</mark>
+
+You can find more details in the Vagrant [official documentation](https://developer.hashicorp.com/vagrant/docs/installation#windows-virtualbox-and-hyper-v)
+
+You can turn off the feature with the following Powershell command for Windows 10.
+
+```powershell
+Disable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-All
+```
+
+For Windows 11, you can use an elevated Powershell.
+
+```powershell
+bcdedit /set hypervisorlaunchtype off
+```
+
+Visit [Git](https://git-scm.com), [VirtualBox](https://www.virtualbox.org/wiki/Documentation), and [Vagrant](https://developer.hashicorp.com/vagrant/docs) home pages for more details.
+
+## Install Required Vagrant Plugin
+
+---
 
 ```bash
 vagrant plugin install vagrant-vbguest
@@ -60,6 +147,8 @@ vagrant-vbguest (0.31.0, global)
 ```
 
 ## Prepare Virtual Environment (VE)
+
+---
 
 Create a work folder (e.g. `myve`)
 
