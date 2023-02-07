@@ -25,6 +25,12 @@ Homebrew/homebrew-core (git revision a3d6d076ea1; last commit 2023-02-04)
 Homebrew/homebrew-cask (git revision b6d9487113; last commit 2023-02-04)
 ```
 
+If you get the error `-bash: brew: command not found`, please add **brew** to your **zsh** profile
+
+```bash
+echo 'export PATH="/opt/homebrew/bin:$PATH"' >> $HOME/.zshrc
+```
+
 Visit [Home Page](https://brew.sh) for more details.
 
 **Install Required Software**
@@ -184,7 +190,72 @@ Vagrant 2.2.19
 
 Visit [Git](https://git-scm.com), [VirtualBox](https://www.virtualbox.org/wiki/Documentation), and [Vagrant](https://developer.hashicorp.com/vagrant/docs) home pages for more details.
 
+# ARM64 Platform (Apple M1/M2)
+
+## Install VmWare Fusion and Vagrant
+
+This installation was tested on Apple M1/M2 platform with fresh installed MacOS Ventura.
+
+**Install Homebrew**
+
+`/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
+
+Ensure Homebrew installed
+
+```bash
+% brew --version
+Homebrew 3.6.20
+Homebrew/homebrew-core (git revision a3d6d076ea1; last commit 2023-02-04)
+Homebrew/homebrew-cask (git revision b6d9487113; last commit 2023-02-04)
+```
+
+If you get the error `-bash: brew: command not found`, please add **brew** to your **zsh** profile
+
+```bash
+echo 'export PATH="/opt/homebrew/bin:$PATH"' >> $HOME/.zshrc
+```
+
+Visit [Home Page](https://brew.sh) for more details.
+
+Install Git
+
+```bash
+brew install git
+```
+
+Install VMware Fusion
+
+```bash
+brew install --cask vmware-fusion
+```
+
+Run VMware Fusion and choose `Get a Free License Key`, you will be forwarder to the VMware offical site.
+
+![Vmware License](img/vmware-license.png)
+
+Login with your existing account or create a new
+
+![Vmware Account](img/vmware-account.png)
+
+Once you register an account go to the license download and obtain your free license
+
+![Vmware License Download](img/vmware-license-download.png)
+
+Install Vagrant
+
+```bash
+brew install vagrant
+```
+
+Install VMware utility
+
+```bash
+brew install vagrant-vmware-utility
+```
+
 # Install Required Vagrant Plugin
+
+## VirtualBox
 
 ```bash
 vagrant plugin install vagrant-vbguest
@@ -195,6 +266,19 @@ Ensure plugin installed
 ```bash
 % vagrant plugin list
 vagrant-vbguest (0.31.0, global)
+```
+
+## VMware Fusion
+
+```bash
+vagrant plugin install vagrant-vmware-desktop
+```
+
+Ensure plugin installed
+
+```bash
+> vagrant plugin list
+vagrant-vmware-desktop (3.0.1, global)
 ```
 
 # Prepare Virtual Environment (VE)
