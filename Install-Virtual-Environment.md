@@ -229,15 +229,15 @@ Install VMware Fusion
 brew install --cask vmware-fusion
 ```
 
-Run VMware Fusion and choose `Get a Free License Key`, you will be forwarder to the VMware offical site.
+Run VMware Fusion and choose `Get a Free License Key`, you will be redirected to the VMware offical site.
 
 ![Vmware License](img/vmware-license.png)
 
-Login with your existing account or create a new
+Login with your existing account or create a new one
 
 ![Vmware Account](img/vmware-account.png)
 
-Once you register an account go to the license download and obtain your free license
+Once you register an account go to the license download and obtain your free license key
 
 ![Vmware License Download](img/vmware-license-download.png)
 
@@ -369,6 +369,8 @@ See [Vagrant base commands](Vagrant-Base-Commands.md) and [virtual environment e
 
 ---
 
+### VirtualBox
+
 ![Multi Node Linux VE](schemas/ve-linux_mn.png)
 
 **Default Configuration**
@@ -419,31 +421,72 @@ Connect to the virtual machine
 [vagrant@node3 ~]$
 ```
 
-Ensure nodes are connected each to other
+### VMware Fusion
+
+![Linux Multi Node VE ARM64](schemas/ve-linux_mn_arm.png)
+
+**Default Configuration**
+
+* Default Node Count: `3`
+* Default Distributive: `Linux CentOS 9s`
+* Node Name: `node[1..3]`
+* Node FQDN: `node[1..3].example.com`
+* Node IPv4: `Dynamic`
+* Default user: `vagrant`
+* Default Auth Method: `SSH private key`
+* vCPU: `1`
+* vRAM: `1024`
+
+Go to the virtual environment folder and switch to `mac-m1` git branch
+
+```bash
+cd $HOME/myve
+git checkout mac-m1
+```
+
+Go to the work directory
+
+```bash
+cd vagrant/vmware
+```
+
+Run a virtual machine
+
+```bash
+vagrant up
+```
+
+Ensure the virtual machine is running
+
+```bash
+% vagrant status
+Current machine states:
+
+node1                     running (vmware_fusion)
+node2                     running (vmware_fusion)
+node3                     running (vmware_fusion)
+```
+
+Run `./post-provision.sh` script to configure `hosts` on the launched virtual machines
+
+```bash
+./post-provision.sh
+```
+
+Connect to the virtual machine
 
 ```bash
 % vagrant ssh node1
+[vagrant@node1 ~]$
 
-[vagrant@node1 ~]$ ping -c 3 node3
-PING node3.example.com (192.0.2.103) 56(84) bytes of data.
-64 bytes from node3.example.com (192.0.2.103): icmp_seq=1 ttl=64 time=0.720 ms
-64 bytes from node3.example.com (192.0.2.103): icmp_seq=2 ttl=64 time=0.989 ms
-64 bytes from node3.example.com (192.0.2.103): icmp_seq=3 ttl=64 time=1.37 ms
+% vagrant ssh node2
+[vagrant@node2 ~]$
 
---- node3.example.com ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 1998ms
-rtt min/avg/max/mdev = 0.720/1.025/1.366/0.264 ms
-
-[vagrant@node1 ~]$ ping -c 3 node2
-PING node2.example.com (192.0.2.102) 56(84) bytes of data.
-64 bytes from node2.example.com (192.0.2.102): icmp_seq=1 ttl=64 time=0.748 ms
-64 bytes from node2.example.com (192.0.2.102): icmp_seq=2 ttl=64 time=1.01 ms
-64 bytes from node2.example.com (192.0.2.102): icmp_seq=3 ttl=64 time=1.14 ms
-
---- node2.example.com ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 1998ms
-rtt min/avg/max/mdev = 0.748/0.966/1.142/0.163 ms
+% vagrant ssh node3
+[vagrant@node3 ~]$
 ```
+
+---
 
 See [Vagrant base commands](Vagrant-Base-Commands.md) and [virtual environment extended capabilities](https://github.com/svergun/vagrant/wiki/VE-Extended-Capabilities) to work with your VE.
 
